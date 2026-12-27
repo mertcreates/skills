@@ -5,8 +5,8 @@ Use this structure when writing the persistent calibration file (or chat-only re
 ```markdown
 # Rule Calibration Inventory, Categorization & Contradiction Map
 
-Brief 2-line scope summary: which corpus was audited, why, and the core axiom
-(frontier models over-comply literally; fix contradictions and gas–brake polarity rather than trimming blindly).
+Brief 2-line scope summary: which corpus was audited, why, and the guiding principle
+(diagnose before trimming; weigh over-compliance, competing signals, missing guidance, and context pressure by evidence).
 
 ## Observed Evidence Anchor *(omit section if no output/trace was supplied)*
 

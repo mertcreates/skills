@@ -15,7 +15,7 @@ description: >-
 
 Calibrate an agent rule corpus by exposing cross-file contradictions, polarity imbalances, and stale assumptions—without blindly shrinking rules.
 
-**Core axiom (over-compliance, not context overload):** Frontier models follow instructions with extreme literal fidelity. Cold, defensive, or erratic output rarely comes from "too many rules" or large context; it comes from conflicting signals scattered across files, prosecutor-toned **brakes** overpowering **gas** (craft/curiosity) rules, or rules that drift out of sync with real tools and schemas. Aim for polarity balance, conflict resolution, and a single source of truth rather than cutting lines just to save bytes.
+**Core principle — Diagnose before trimming:** Resist the default reflex to blame prompt length and cut lines. Inspect how instructions, examples, runtime wrappers, and machine gates actually interact. Weigh **over-compliance** (cross-file conflicts, prosecutor-toned **brakes** overpowering **gas** craft rules, or stale code/schema drift), **missing guidance**, and genuine **context pressure** as competing explanations—and follow the one best supported by evidence.
 
 ## Workflow
 
