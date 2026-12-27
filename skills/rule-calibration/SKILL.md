@@ -54,14 +54,18 @@ Audit across layers rather than file-by-file—contradictions stay hidden precis
 
 Scan each behavioral domain horizontally (comparing neighboring `[GAS]`, `[BRAKE]`, and `[NEUTRAL]` rules) and cross-check `[NEUTRAL]` operational claims against real repo code/CLI/schemas. Log every concrete finding (`C1..Cn`) under one or more of these six classes:
 
-1. **Cross-file Contradiction:** Two rules in different files pull opposite ways on the same behavior, or a role boundary contradicts a voice/craft rule.
+1. **Cross-file Contradiction:** Two rules in different files pull opposite ways on the same behavior, a role boundary contradicts a voice/craft rule, or an explicit rule is undercut by the implicit lesson of a few-shot/example block loaded alongside it.
 2. **Gas–Brake Imbalance:** Heavy prohibition stacks, prosecutor hierarchies (`boundaries > craft`), or guilty-until-proven-innocent tests smothering `[GAS]` rules and driving risk-averse compliance.
 3. **Pink Elephant / Negation & Jargon Leak:** Rules framed as negative prohibitions that activate the forbidden habit, or catchy rule phrases leaking verbatim into generated output.
 4. **Environment, Runtime & Schema Cache Drift:** A rule states a CLI flag, runtime dependency, schema field nesting, or file path that conflicts with actual code, tests, or environment—or a prompt compiler, wrapper, or linter silently injects labels, context, or zero-tolerance checks that contradict the authored rules (verify every suspect claim directly against real files, tests, or tools).
 5. **Duplication & Asymmetric Drift:** The same rule is restated across multiple files, or a new calibration was applied to one sibling file (voice, skill, doc) while siblings stayed stale.
 6. **No-ops & Sediment:** Instructions the model already follows by default, or leftover rules/terminology from retired workflows.
 
-For each finding, record: `ID`, affected domains, colliding files/sections, concrete failure mechanism (or observed trace evidence), and a minimal root-cause fix.
+For each finding, record: `ID`, `Class`, `Evidence` tier, affected domains, colliding files/sections, concrete failure mechanism (or observed trace evidence), and a minimal root-cause fix. Tag every finding with one honest evidence tier:
+
+- `Verified` — Directly confirmed against real code, schema, runtime behavior, or CLI output.
+- `Structural` — Two concrete signals visibly pull against each other in the corpus, examples, or runtime assembly.
+- `Hypothesis` — Plausible behavioral risk (e.g. brake density, recency bias, pendulum pressure) whose real impact should be verified against traces or an A/B run rather than asserted as proven.
 
 **Done when:** Every domain has been audited across all six classes and every operational/schema claim flagged as suspect has been verified against actual code or environment.
 
